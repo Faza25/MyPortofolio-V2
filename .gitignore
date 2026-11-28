@@ -6,3 +6,6 @@ out/
 *.log
 .env*
 .preview/
+.codex
+.agents
+.impeccable
