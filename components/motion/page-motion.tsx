@@ -1,6 +1,6 @@
 "use client";
 
-import { usePageMotion } from "@/hooks/use-page-motion";
+import { usePageMotion } from "@/hooks/motion/use-page-motion";
 
 export function PageMotion() {
   usePageMotion();

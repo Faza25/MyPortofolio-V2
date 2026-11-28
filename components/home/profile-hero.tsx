@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { profile } from "@/data/home";
-import { UiIcon } from "@/components/ui-icon";
-import { ProfileTitles } from "@/components/profile-titles";
+import { UiIcon } from "@/components/ui/ui-icon";
+import { ProfileTitles } from "@/components/home/profile-titles";
 
 export function ProfileHero() {
   return (

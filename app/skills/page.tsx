@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Header } from "@/components/header";
-import { SkillList } from "@/components/skill-list";
-import { SiteFooter } from "@/components/site-footer";
+import { Header } from "@/components/layout/header";
+import { SkillList } from "@/components/skills/skill-list";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 export const metadata: Metadata = { title: "Skill | Zaast.ID", description: "Keahlian dan perangkat kerja Muhammad Faza Qowamudin." };
 

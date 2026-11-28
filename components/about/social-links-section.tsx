@@ -1,5 +1,5 @@
 import profileData from "@/data/profile.json";
-import { SocialIcon } from "@/components/social-icon";
+import { SocialIcon } from "@/components/ui/social-icon";
 
 const socialLinks = profileData.socialLinks;
 

@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { UiIcon } from "@/components/ui-icon";
+import { UiIcon } from "@/components/ui/ui-icon";
 
 const navigation = [
   { label: "Beranda", id: "beranda", route: "/" },

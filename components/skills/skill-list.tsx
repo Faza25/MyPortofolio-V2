@@ -1,5 +1,5 @@
 import skills from "@/data/skills.json";
-import { SkillMarquee } from "@/components/skill-marquee";
+import { SkillMarquee } from "@/components/skills/skill-marquee";
 
 export function SkillList({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? "h1" : "h2";

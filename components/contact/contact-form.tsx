@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
-import { UiIcon } from "@/components/ui-icon";
+import { UiIcon } from "@/components/ui/ui-icon";
 
 type FormErrors = Partial<Record<"name" | "email" | "message", string>>;
 

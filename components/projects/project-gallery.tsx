@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/projects";
-import { UiIcon } from "@/components/ui-icon";
+import { UiIcon } from "@/components/ui/ui-icon";
 
 const categories = ["Semua", "Web", "Mobile", "Desain"] as const;
 

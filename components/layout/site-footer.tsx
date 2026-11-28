@@ -1,7 +1,7 @@
-﻿import { profile } from "@/data/home";
-import { UiIcon } from "@/components/ui-icon";
-import { SocialIcon } from "@/components/social-icon";
-import { PageMotion } from "@/components/page-motion";
+import { profile } from "@/data/home";
+import { UiIcon } from "@/components/ui/ui-icon";
+import { SocialIcon } from "@/components/ui/social-icon";
+import { PageMotion } from "@/components/motion/page-motion";
 
 const footerLinks = [
   { label: "Beranda", href: "/#beranda" },

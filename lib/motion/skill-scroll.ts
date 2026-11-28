@@ -1,14 +1,10 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import type { MotionScope } from "./types";
 
-interface SkillScrollOptions {
-  context: gsap.Context;
-  seen: WeakSet<Element>;
-  animations: Set<gsap.core.Animation>;
-}
 
 /** The caller owns cleanup through the supplied GSAP context. */
-export function registerSkillScrollAnimation({ context, seen, animations }: SkillScrollOptions) {
+export function registerSkillScrollAnimation({ context, seen, animations }: MotionScope) {
   gsap.registerPlugin(ScrollTrigger);
   context.add(() => {
     document.querySelectorAll<HTMLElement>(".skill-showcase").forEach((section) => {

@@ -1,7 +1,7 @@
-import { ContactForm } from "@/components/contact-form";
-import { SocialIcon } from "@/components/social-icon";
+import { ContactForm } from "@/components/contact/contact-form";
+import { SocialIcon } from "@/components/ui/social-icon";
 import { profile } from "@/data/home";
-import { UiIcon } from "@/components/ui-icon";
+import { UiIcon } from "@/components/ui/ui-icon";
 
 export function ContactSection({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? "h1" : "h2";

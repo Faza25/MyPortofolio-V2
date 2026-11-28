@@ -1,25 +1,8 @@
-export interface Skill {
-  readonly name: string;
-  readonly logo: string;
-}
+import { SkillCard } from "./skill-card";
+import type { Skill } from "./types";
 
 interface SkillMarqueeProps {
   skills: readonly Skill[];
-}
-
-function SkillCard({ skill }: { skill: Skill }) {
-  return (
-    <li className="skill-poster">
-      <img
-        src={`https://cdn.simpleicons.org/${skill.logo}`}
-        alt=""
-        width={44}
-        height={44}
-        loading="lazy"
-      />
-      <strong>{skill.name}</strong>
-    </li>
-  );
 }
 
 export function SkillMarquee({ skills }: SkillMarqueeProps) {
