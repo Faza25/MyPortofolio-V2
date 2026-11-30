@@ -56,13 +56,6 @@ The project aims to:
 - Support consistent daily productivity.
 - Provide an efficient and user-friendly financial management experience.
 
-## Screenshots
-
-![ZaFlow Dashboard](docs/dashboard.png)
-
-## Live Demo
-
-[Visit ZaFlow](YOUR_PROJECT_URL)
 
 ## Development
 
