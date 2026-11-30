@@ -1,7 +1,6 @@
 import { profile } from "@/data/home";
 import { UiIcon } from "@/components/ui/ui-icon";
 import { SocialIcon } from "@/components/ui/social-icon";
-import { PageMotion } from "@/components/motion/page-motion";
 
 const footerLinks = [
   { label: "Beranda", href: "/#beranda" },
@@ -62,7 +61,6 @@ export function SiteFooter() {
         <div className="footer-bottom">
           <p className="footer-copyright">© {new Date().getFullYear()} {profile.name}.</p>
           <div className="footer-controls">
-            <PageMotion />
             <a className="back-to-top" href="#main-content">Kembali ke atas <UiIcon name="arrow-up" /></a>
           </div>
         </div>

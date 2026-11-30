@@ -1,4 +1,5 @@
 import { education, experiences, personalInfo } from "@/data/about";
+import { TitleWords } from "@/components/motion/title-words";
 
 export function AboutSection({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? "h1" : "h2";
@@ -13,7 +14,7 @@ export function AboutSection({ standalone = false }: { standalone?: boolean }) {
           <div>
             <Heading id="about-title">
               <br />
-              <span>Tentang Saya</span>
+              <span><TitleWords>Tentang Saya</TitleWords></span>
             </Heading>
           </div>
           <p>

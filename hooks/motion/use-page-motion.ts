@@ -17,7 +17,7 @@ export function usePageMotion() {
   }, [reduced]);
 
   useEffect(() => {
-    if (reduced || !("IntersectionObserver" in window)) return;
+    if (reduced) return;
     return createPageMotion(seen.current);
   }, [pathname, reduced]);
 }

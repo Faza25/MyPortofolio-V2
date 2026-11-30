@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageMotion } from "@/components/motion/page-motion";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
-      <body className="antialiased"><a href="#main-content" className="skip-link">Langsung ke konten</a>{children}</body>
+      <body className="antialiased"><a href="#main-content" className="skip-link">Langsung ke konten</a>{children}<PageMotion /></body>
     </html>
   );
 }

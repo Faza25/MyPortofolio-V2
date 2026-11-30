@@ -1,38 +1,43 @@
-import { gsap } from "gsap";
+﻿import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import type { MotionScope } from "./types";
 
+export function registerSkillMarquee(main: HTMLElement) {
+  const viewport = main.querySelector<HTMLElement>(".skill-window");
+  const track = viewport?.querySelector(".skill-track");
+  if (!viewport || !track) return;
 
-/** The caller owns cleanup through the supplied GSAP context. */
-export function registerSkillScrollAnimation({ context, seen, animations }: MotionScope) {
-  gsap.registerPlugin(ScrollTrigger);
-  context.add(() => {
-    document.querySelectorAll<HTMLElement>(".skill-showcase").forEach((section) => {
-      if (seen.has(section)) return;
-      const enter = () => {
-        if (seen.has(section)) return;
-        seen.add(section);
-        context.add(() => {
-          const sequence = gsap.timeline({
-            defaults: { duration: 0.8, ease: "expo.out", clearProps: "opacity,transform" },
-            onComplete: () => { animations.delete(sequence); },
-          });
-          animations.add(sequence);
-          // Animate wrappers so the marquee and card hover retain their transforms.
-          sequence.fromTo(section.querySelector(".skill-showcase-heading"),
-            { opacity: 0, y: 24 }, { opacity: 1, y: 0 });
-          sequence.fromTo(section.querySelector(".skill-window"),
-            { opacity: 0, y: 36 }, { opacity: 1, y: 0 }, 0.12);
-          sequence.fromTo(section.querySelector(".skills-footnote"),
-            { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 0.3);
-        });
-      };
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top 85%",
-        once: true,
-        onEnter: enter,
-      });
-    });
+  const animation = gsap.to(track, {
+    xPercent: -50,
+    duration: 48,
+    repeat: -1,
+    ease: "none",
+    paused: true,
   });
+  const update = (visible: boolean) => {
+    const focused = viewport.matches(":focus-within");
+    const manuallyScrolled = viewport.scrollLeft !== 0;
+    animation.paused(!visible || document.hidden || viewport.matches(":hover") || focused || manuallyScrolled);
+    if (focused || manuallyScrolled) animation.progress(0);
+  };
+  const trigger = ScrollTrigger.create({
+    trigger: viewport,
+    start: "top bottom",
+    end: "bottom top",
+    onToggle: (self) => update(self.isActive),
+  });
+  let frame = 0;
+  const scheduleUpdate = () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => update(trigger.isActive));
+  };
+  const events = ["pointerenter", "pointerleave", "focusin", "focusout", "scroll"] as const;
+  events.forEach((event) => viewport.addEventListener(event, scheduleUpdate));
+  document.addEventListener("visibilitychange", scheduleUpdate);
+  update(trigger.isActive);
+
+  return () => {
+    cancelAnimationFrame(frame);
+    events.forEach((event) => viewport.removeEventListener(event, scheduleUpdate));
+    document.removeEventListener("visibilitychange", scheduleUpdate);
+  };
 }

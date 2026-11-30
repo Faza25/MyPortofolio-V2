@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/data/projects";
 import { UiIcon } from "@/components/ui/ui-icon";
+import { TitleWords } from "@/components/motion/title-words";
 
 const categories = ["Semua", "Web", "Mobile", "Desain"] as const;
 
@@ -29,7 +30,7 @@ export function ProjectGallery({ standalone = false }: { standalone?: boolean })
   return (
     <section id="proyek" className="section-block projects-section" aria-labelledby="projects-title">
       <div className="page-container">
-        <div className="section-heading"><div><Heading id="projects-title">Dari ide.<br /><span>Menjadi karya.</span></Heading></div><p>Eksplorasi dan proyek yang menggambarkan cara saya menyelesaikan masalah melalui teknologi.</p></div>
+        <div className="section-heading"><div><Heading id="projects-title"><TitleWords>Dari ide.</TitleWords><br /><span><TitleWords>Menjadi karya.</TitleWords></span></Heading></div><p>Eksplorasi dan proyek yang menggambarkan cara saya menyelesaikan masalah melalui teknologi.</p></div>
         <div className="project-toolbar"><div className="filter-group" aria-label="Filter kategori proyek">{categories.map((item) => <button type="button" key={item} aria-pressed={category === item} className={"filter-button" + (category === item ? " is-active" : "")} onClick={() => setCategory(item)}>{item}</button>)}</div><p className="project-count" aria-live="polite">{visibleProjects.length} proyek ditampilkan</p></div>
         <div className="project-grid">
           {visibleProjects.map((project) => {

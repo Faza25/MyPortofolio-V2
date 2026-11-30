@@ -2,6 +2,7 @@ import Image from "next/image";
 import { profile } from "@/data/home";
 import { UiIcon } from "@/components/ui/ui-icon";
 import { ProfileTitles } from "@/components/home/profile-titles";
+import { TitleWords } from "@/components/motion/title-words";
 
 export function ProfileHero() {
   return (
@@ -9,7 +10,7 @@ export function ProfileHero() {
       <div className="page-container hero-grid">
         <div className="hero-copy">
           <p className="hero-greeting">Halo, saya <svg aria-hidden="true" viewBox="0 0 32 32"><path d="m16 2 3.5 10.5L30 16l-10.5 3.5L16 30l-3.5-10.5L2 16l10.5-3.5Z" /></svg></p>
-          <h1 id="hero-title">Muhammad Faza<br /><span>Qowamudin.</span></h1>
+          <h1 id="hero-title"><TitleWords>Muhammad Faza</TitleWords><br /><span><TitleWords>Qowamudin.</TitleWords></span></h1>
           <ProfileTitles titles={profile.titles} />
           <p className="hero-tagline">Mengubah ide menjadi pengalaman digital.</p>
           <p className="hero-description">{profile.introduction}</p>

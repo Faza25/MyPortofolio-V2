@@ -1,19 +1,31 @@
-import { gsap } from "gsap";
+﻿import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
-export function createHeroStickerAnimations(context: gsap.Context) {
-  const floats: gsap.core.Tween[] = [];
-  context.add(() => {
-    document.querySelectorAll(".hero-sticker").forEach((sticker) => {
-      const isStar = sticker.classList.contains("star-sticker");
-      floats.push(gsap.to(sticker, isStar ? {
-        rotation: "+=360", transformOrigin: "50% 50%",
-        duration: 16, repeat: -1, ease: "none", paused: true,
-      } : {
-        y: -4, rotation: 5,
-        duration: 1.9, repeat: -1, yoyo: true,
-        ease: "sine.inOut", paused: true,
-      }));
+export function registerHeroStickers(main: HTMLElement) {
+  const hero = main.querySelector(".hero-visual");
+  if (!hero) return;
+
+  const floats = Array.from(hero.querySelectorAll(".hero-sticker"), (sticker) => {
+    const star = sticker.classList.contains("star-sticker");
+    return gsap.to(sticker, {
+      y: star ? -5 : 4,
+      rotation: star ? "+=4" : "-=5",
+      duration: star ? 2.3 : 1.9,
+      repeat: -1,
+      yoyo: true,
+      ease: "sine.inOut",
+      paused: true,
     });
   });
-  return floats;
+  const update = (visible: boolean) => floats.forEach((float) => float.paused(document.hidden || !visible));
+  const trigger: ScrollTrigger = ScrollTrigger.create({
+    trigger: hero,
+    start: "top bottom",
+    end: "bottom top",
+    onToggle: (self) => update(self.isActive),
+  });
+  const onVisibilityChange = () => update(trigger.isActive);
+  onVisibilityChange();
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  return () => document.removeEventListener("visibilitychange", onVisibilityChange);
 }

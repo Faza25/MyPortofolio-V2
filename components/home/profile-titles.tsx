@@ -1,37 +1,43 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
+import { useMotionPreference } from "@/hooks/motion/use-motion-preference";
 
 export function ProfileTitles({ titles }: { titles: string[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState({ index: 0, length: titles[0]?.length ?? 0, deleting: false });
-  const [reducedMotion, setReducedMotion] = useState(true);
+  const reducedMotion = useMotionPreference();
   const [visible, setVisible] = useState(false);
   const [tabActive, setTabActive] = useState(true);
   const title = titles[frame.index] ?? "";
   const running = titles.length > 1 && !reducedMotion && visible && tabActive;
 
   useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = () => setReducedMotion(preference.matches);
+    const container = containerRef.current;
+    if (reducedMotion || !container) return;
+    gsap.registerPlugin(ScrollTrigger);
     const updateVisibility = () => setTabActive(!document.hidden);
-    updatePreference();
     updateVisibility();
-    preference.addEventListener("change", updatePreference);
     document.addEventListener("visibilitychange", updateVisibility);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
-    if (containerRef.current) observer.observe(containerRef.current);
+    const trigger = ScrollTrigger.create({
+      trigger: container,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) => setVisible(self.isActive),
+    });
+    setVisible(trigger.isActive);
     return () => {
-      preference.removeEventListener("change", updatePreference);
       document.removeEventListener("visibilitychange", updateVisibility);
-      observer.disconnect();
+      trigger.kill();
     };
-  }, []);
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (!running) return;
     const delay = frame.deleting ? (frame.length === 0 ? 300 : 40) : (frame.length === title.length ? 2200 : 85);
-    const timer = window.setTimeout(() => {
+    const timer = gsap.delayedCall(delay / 1000, () => {
       setFrame((current) => {
         if (current.deleting) {
           return current.length === 0
@@ -42,8 +48,8 @@ export function ProfileTitles({ titles }: { titles: string[] }) {
           ? { ...current, deleting: true }
           : { ...current, length: current.length + 1 };
       });
-    }, delay);
-    return () => window.clearTimeout(timer);
+    });
+    return () => { timer.kill(); };
   }, [frame, running, title, titles.length]);
 
   return (
